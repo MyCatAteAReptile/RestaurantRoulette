@@ -1,0 +1,96 @@
+﻿@model RestaurantRoulette.Models.PlaceDetailsViewModel
+
+@{
+    ViewData["Title"] = "Описание места";
+}
+
+<h1 class="visually-hidden">@ViewData["Title"]</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title">@Model.Place.Name</h5>
+        <p class="card-text">
+            @(Model.Place.Categories != null && Model.Place.Categories.Any()
+                        ? string.Join(", ", Model.Place.Categories.Select(c => c.Name))
+                        : "Нет")
+        </p>
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">@Model.Place.Description</li>
+        <li class="list-group-item">
+            Ссылка на сайт: 
+            @if (Model.Place.Link == null)
+            {
+                <span>нет</span>
+            } 
+            else
+            {
+                <a href="@(Model.Place.Link.ToString())">@Model.Place.Link</a>
+            }
+        </li>
+        <li class="list-group-item">
+            @if (Model.IsVisited)
+            {
+                <p>Посещено @Model.VisitDate?.ToString("d").</p>
+                <form asp-action="RemoveVisit" asp-controller="Places" method="delete">
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                    <button type="submit" class="btn btn-danger">Убрать отметку о посещении</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Visit" asp-controller="Places" method="post">
+                    <div class="input-group">
+                        <button type="submit" class="btn btn-primary">Отметить как посещенное</button>
+                        <input type="date"
+                               id="visitDate"
+                               name="visitDate"
+                               class="form-control"
+                               value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                </form>
+            }
+        </li>
+        <li class="list-group-item">
+            @if (Model.IsPlanned)
+            {
+                <form asp-action="Unplan" asp-controller="Places" method="delete">
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                    <button type="submit" class="btn btn-danger">Убррать из запланированных</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Plan" asp-controller="Places" method="post">
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                    <button type="submit" class="btn btn-primary">Запланировать</button>
+                </form>
+            }
+        </li>
+        <li class="list-group-item">
+            @if (Model.IsExcluded)
+            {
+                <form asp-action="Unexclude" asp-controller="Places" method="delete">
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                    <button type="submit" class="btn btn-danger">Включить в возможные места</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Exclude" asp-controller="Places" method="post">
+                    <input type="hidden" name="placeId" value="@Model.Place.Id" />
+                    <button type="submit" class="btn btn-primary">Исключить из возможных мест</button>
+                </form>
+            }
+        </li>
+    </ul>
+    <div class="card-body">
+        <a 
+            class="card-link" 
+            asp-action="Index" 
+            asp-route-mode="@ViewBag?.Mode">
+            Назад к списку
+        </a>
+    </div>
+</div>

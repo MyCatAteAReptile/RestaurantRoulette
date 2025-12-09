@@ -1,0 +1,43 @@
+﻿@model IEnumerable<RestaurantRoulette.Models.Place>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Название
+            </th>
+            <th>
+                Категории
+            </th>
+            <th>
+                Ссылка
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @(item.Categories != null && item.Categories.Any()
+                                ? string.Join(", ", item.Categories.Select(c => c.Name))
+                                : "Нет")
+            </td>
+            <td>
+                <a href="@(item.Link?.ToString())">@item.Link</a>
+            </td>
+            <td>
+                <a class="btn btn-outline-secondary"
+                    asp-action="Details" 
+                    asp-route-id="@item.Id" 
+                    asp-route-mode="@ViewBag?.Mode">
+                    Подробнее
+                </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<div class="d-flex align-items-center" style="height: 80vh">
+    <div class="w-100">
+        <div class="row mb-2">
+            <div>
+                <a class="btn btn-outline-primary btn-lg p-5 w-100"
+                   asp-controller="Places"
+                   asp-action="RandomPlace">
+                    <strong class="display-2">Пойдем покушаем!</strong>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <a class="btn btn-outline-warning btn-lg p-5 w-100"
+                   asp-controller="Places"
+                   asp-action="Index"
+                   asp-route-mode="planned">
+                    <span class="display-4">Сюда собираюсь</span>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a class="btn btn-outline-success btn-lg p-5 w-100"
+                   asp-controller="Places"
+                   asp-action="Index"
+                   asp-route-mode="visited">
+                    <span class="display-4">Где покушано</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+﻿<h4>Search for a Place</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="SearchResults">
+            <div class="form-group">
+                <label for="SearchName" class="control-label"></label>
+                <input name="SearchName" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="SearchCategory" class="control-label"></label>
+                <input name="SearchCategory" class="form-control" />
+                @* <span asp-validation-for="Category" class="text-danger"></span> *@
+            </div>
+            <div class="form-group">
+                <label for="SearchRating" class="control-label"></label>
+                <input name="SearchRating" class="form-control" />
+                @* <span asp-validation-for="Rating" class="text-danger"></span> *@
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Search" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

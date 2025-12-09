@@ -1,0 +1,24 @@
+﻿@model RestaurantRoulette.Models.Place
+
+<h4>Управление местами</h4>
+<hr />
+<h5>Обновление</h5>
+<form asp-controller="Places" asp-action="Upload" enctype="multipart/form-data" method="post">
+	<div class="input-group">
+		<input class="form-control" type="file" name="file" />
+		<button type="submit" class="btn btn-primary">Обновить места</button>
+	</div>
+</form>
+<hr />
+<h5>Удаление</h5>
+<form asp-controller="Places" asp-action="DeleteBeforeDate" method="delete">
+	<div class="input-group">
+		<label for="cutoffDate" class="col-form-label me-2 display-5">Места обновленные до:</label>
+		<input type="datetime-local"
+				id="cutoffDate"
+				name="cutoffDate"
+				class="form-control"
+				value="@DateTime.UnixEpoch.ToString("yyyy-MM-ddTHH:mm")" />
+		<button type="submit" class="btn btn-danger">Удалить</button>
+	</div>
+</form>
